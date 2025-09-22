@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: customer-orders-config
+  namespace: customer-orders
+data:
+  DEBUG: "False"
+  DB_ENGINE: "django.db.backends.postgresql"
+  DB_NAME: "customer_orders_db"
+  DB_HOST: "postgres-service"
+  DB_PORT: "5432"
+  CELERY_BROKER_URL: "redis://redis-service:6379/0"
+  CELERY_RESULT_BACKEND: "redis://redis-service:6379/0"
+  ALLOWED_HOSTS: "*"

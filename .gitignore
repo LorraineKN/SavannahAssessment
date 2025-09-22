@@ -32,6 +32,8 @@ MANIFEST
 *.manifest
 *.spec
 
+.history
+
 # Installer logs
 pip-log.txt
 pip-delete-this-directory.txt
@@ -215,3 +217,23 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project specific
+logs/
+staticfiles/
+media/
+bandit-report.json
+terraform.tfstate*
+terraform.tfvars
+.terraform/
+*.pem
+*.key
+outputs.txt
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

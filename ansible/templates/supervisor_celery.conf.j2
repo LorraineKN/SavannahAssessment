@@ -1,0 +1,9 @@
+[program:{{ app_name }}-celery]
+command={{ app_dir }}/venv/bin/celery -A config worker --loglevel=info
+directory={{ app_dir }}/src
+user={{ app_user }}
+autostart=true
+autorestart=true
+redirect_stderr=true
+stdout_logfile={{ app_dir }}/logs/celery.log
+environment=PATH="{{ app_dir }}/venv/bin"

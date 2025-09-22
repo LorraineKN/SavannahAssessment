@@ -1,0 +1,74 @@
+[
+  {
+    "model": "core.customer",
+    "pk": "123e4567-e89b-12d3-a456-426614174000",
+    "fields": {
+      "name": "John Doe",
+      "code": "CUST001",
+      "phone_number": "+254700123456",
+      "email": "john.doe@example.com",
+      "created_at": "2024-01-15T10:30:00Z",
+      "updated_at": "2024-01-15T10:30:00Z"
+    }
+  },
+  {
+    "model": "core.customer",
+    "pk": "456e7890-e89b-12d3-a456-426614174001",
+    "fields": {
+      "name": "Jane Smith",
+      "code": "CUST002",
+      "phone_number": "+254700987654",
+      "email": "jane.smith@example.com",
+      "created_at": "2024-01-15T11:00:00Z",
+      "updated_at": "2024-01-15T11:00:00Z"
+    }
+  },
+  {
+    "model": "core.customer",
+    "pk": "789a0123-e89b-12d3-a456-426614174002",
+    "fields": {
+      "name": "Bob Johnson",
+      "code": "CUST003",
+      "phone_number": "+254700555666",
+      "email": "bob.johnson@example.com",
+      "created_at": "2024-01-15T12:00:00Z",
+      "updated_at": "2024-01-15T12:00:00Z"
+    }
+  },
+  {
+    "model": "core.order",
+    "pk": "abc1234d-e89b-12d3-a456-426614174003",
+    "fields": {
+      "customer": "123e4567-e89b-12d3-a456-426614174000",
+      "item": "Laptop Computer",
+      "amount": "1500.00",
+      "time": "2024-01-15T13:00:00Z",
+      "created_at": "2024-01-15T13:00:00Z",
+      "updated_at": "2024-01-15T13:00:00Z"
+    }
+  },
+  {
+    "model": "core.order",
+    "pk": "def5678e-e89b-12d3-a456-426614174004",
+    "fields": {
+      "customer": "456e7890-e89b-12d3-a456-426614174001",
+      "item": "Smartphone",
+      "amount": "800.00",
+      "time": "2024-01-15T14:00:00Z",
+      "created_at": "2024-01-15T14:00:00Z",
+      "updated_at": "2024-01-15T14:00:00Z"
+    }
+  },
+  {
+    "model": "core.order",
+    "pk": "ghi9012f-e89b-12d3-a456-426614174005",
+    "fields": {
+      "customer": "789a0123-e89b-12d3-a456-426614174002",
+      "item": "Tablet",
+      "amount": "400.00",
+      "time": "2024-01-15T15:00:00Z",
+      "created_at": "2024-01-15T15:00:00Z",
+      "updated_at": "2024-01-15T15:00:00Z"
+    }
+  }
+]

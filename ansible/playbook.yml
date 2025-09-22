@@ -1,0 +1,131 @@
+---
+- name: Deploy Customer Orders Application
+  hosts: web_servers
+  become: yes
+  vars:
+    app_name: customer-orders
+    app_user: app
+    app_dir: /opt/{{ app_name }}
+    python_version: "3.11"
+    
+  tasks:
+    - name: Update apt cache
+      apt:
+        update_cache: yes
+        cache_valid_time: 3600
+
+    - name: Install system dependencies
+      apt:
+        name:
+          - python3
+          - python3-pip
+          - python3-venv
+          - postgresql-client
+          - redis-tools
+          - nginx
+          - supervisor
+          - git
+        state: present
+
+    - name: Create application user
+      user:
+        name: "{{ app_user }}"
+        system: yes
+        shell: /bin/bash
+        home: "{{ app_dir }}"
+        create_home: yes
+
+    - name: Create application directory
+      file:
+        path: "{{ app_dir }}"
+        state: directory
+        owner: "{{ app_user }}"
+        group: "{{ app_user }}"
+        mode: '0755'
+
+    - name: Clone application repository
+      git:
+        repo: https://github.com/your-username/customer-orders-api.git
+        dest: "{{ app_dir }}/src"
+        version: main
+      become_user: "{{ app_user }}"
+
+    - name: Create Python virtual environment
+      command: python3 -m venv "{{ app_dir }}/venv"
+      become_user: "{{ app_user }}"
+      args:
+        creates: "{{ app_dir }}/venv"
+
+    - name: Install Python dependencies
+      pip:
+        requirements: "{{ app_dir }}/src/requirements.txt"
+        virtualenv: "{{ app_dir }}/venv"
+      become_user: "{{ app_user }}"
+
+    - name: Create environment file
+      template:
+        src: env.j2
+        dest: "{{ app_dir }}/.env"
+        owner: "{{ app_user }}"
+        group: "{{ app_user }}"
+        mode: '0600'
+
+    - name: Run Django migrations
+      django_manage:
+        command: migrate
+        app_path: "{{ app_dir }}/src"
+        virtualenv: "{{ app_dir }}/venv"
+      become_user: "{{ app_user }}"
+      environment:
+        DJANGO_SETTINGS_MODULE: config.settings
+
+    - name: Collect static files
+      django_manage:
+        command: collectstatic
+        app_path: "{{ app_dir }}/src"
+        virtualenv: "{{ app_dir }}/venv"
+      become_user: "{{ app_user }}"
+      environment:
+        DJANGO_SETTINGS_MODULE: config.settings
+
+    - name: Configure Supervisor for Django
+      template:
+        src: supervisor_django.conf.j2
+        dest: /etc/supervisor/conf.d/{{ app_name }}.conf
+      notify: restart supervisor
+
+    - name: Configure Supervisor for Celery
+      template:
+        src: supervisor_celery.conf.j2
+        dest: /etc/supervisor/conf.d/{{ app_name }}-celery.conf
+      notify: restart supervisor
+
+    - name: Configure Nginx
+      template:
+        src: nginx.conf.j2
+        dest: /etc/nginx/sites-available/{{ app_name }}
+      notify: restart nginx
+
+    - name: Enable Nginx site
+      file:
+        src: /etc/nginx/sites-available/{{ app_name }}
+        dest: /etc/nginx/sites-enabled/{{ app_name }}
+        state: link
+      notify: restart nginx
+
+    - name: Remove default Nginx site
+      file:
+        path: /etc/nginx/sites-enabled/default
+        state: absent
+      notify: restart nginx
+
+  handlers:
+    - name: restart supervisor
+      service:
+        name: supervisor
+        state: restarted
+
+    - name: restart nginx
+      service:
+        name: nginx
+        state: restarted
