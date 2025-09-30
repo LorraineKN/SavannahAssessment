@@ -7,7 +7,7 @@
     app_user: app
     app_dir: /opt/{{ app_name }}
     python_version: "3.11"
-    
+
   tasks:
     - name: Update apt cache
       apt:
@@ -45,7 +45,7 @@
 
     - name: Clone application repository
       git:
-        repo: https://github.com/your-username/customer-orders-api.git
+        repo: https://github.com/LorraineKN/customer-orders-api.git
         dest: "{{ app_dir }}/src"
         version: main
       become_user: "{{ app_user }}"

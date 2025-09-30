@@ -280,7 +280,7 @@ SPECTACULAR_SETTINGS = {
     ],
     'EXTERNAL_DOCS': {
         'description': 'Project Documentation',
-        'url': 'https://github.com/your-repo/docs'
+        'url': 'https://github.com/lorrainkn/docs'
     },
     'CONTACT': {
         'name': 'API Support',

@@ -46,8 +46,8 @@ A robust REST API for managing customers and orders with SMS notifications, buil
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/your-username/customer-orders-api.git
-cd customer-orders-api
+git clone https://github.com/LorraineKN/SavannahAssessment.git
+cd SavannahAssessment
 ```
 
 ### 2. Environment Setup
@@ -340,16 +340,3 @@ kubectl logs -f deployment/django-app -n customer-orders
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## 📞 Support
-
-For support and questions:
-- Email: info@savannahinformatics.com
-- Phone: +254 790 360 360
-- Website: www.savannahinformatics.com
-
-## 🙏 Acknowledgments
-
-- Django REST Framework team
-- Africa's Talking for SMS services
-- AWS for cloud infrastructure
-- Kubernetes community
